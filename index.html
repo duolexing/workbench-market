@@ -14,16 +14,17 @@ article{display:flex;flex-direction:column}article[hidden]{display:none}article 
 aside{background:var(--hint);border:none;margin:24px 0}aside p{margin:6px 0}small{font-size:14px}
 </style>
 <main><nav><strong>✦　大星网络工作台</strong><a href="https://github.com/duolexing/workbench-market#第一个工具">提交插件 ↗</a></nav>
-<section><small>大星网络工作台 2.0　 /　 macOS + Windows</small><h1>插件市场</h1>
+<section><small>大星网络工作台 2.1　 /　 macOS + Windows</small><h1>插件市场</h1>
 <p>打开工作台的「插件市场」，选择「社区」，找到工具后点击安装。启用的工具会显示在「我的工作区」。</p>
-<a href="./catalog.json" download="catalog.json">下载签名目录 ↓</a></section>
+<a href="./catalog-v2.json" download="catalog-v2.json">下载签名目录 ↓</a>　<a href="./catalog.json" download="catalog.json">旧版 2.0 目录 ↓</a></section>
 <div class="row"><h2 id="title">社区工具</h2><input type="search" id="filter" aria-label="搜索工具" placeholder="搜索工具、分类或作者"></div>
 <div id="list"><article data-index="短标题检查 商品 duolexing.short-title 大星网络">
 <header><b class="logo">文</b><div><h2>短标题检查</h2><small>大星网络 · v1.0.0</small></div></header>
-<p>检查每行是否超出 20 字符，并标记重复词。</p><footer><span>商品 · 仅读取输入文字</span><a href="https://github.com/duolexing/workbench-market/blob/3706ba2e3c6cde545fca8b7bba79d3870b4a4d56/community/duolexing.short-title.json">查看源码 ↗</a></footer></article>
+<p>检查每行是否超出 20 字符，并标记重复词。</p><footer><span>商品 · 仅读取输入文字</span><a href="https://github.com/duolexing/workbench-market/blob/909eb1f127be65dca5d63c0fed077b8f5f2034b9/community/duolexing.short-title.json">查看源码 ↗</a></footer></article>
 <article data-index="公众号标题检查 内容 duolexing.social-title 大星网络">
 <header><b class="logo">文</b><div><h2>公众号标题检查</h2><small>大星网络 · v1.0.0</small></div></header>
-<p>检查推文标题的重复词和连续空格，标注超过 64 字符的行。</p><footer><span>内容 · 仅读取输入文字</span><a href="https://github.com/duolexing/workbench-market/blob/3706ba2e3c6cde545fca8b7bba79d3870b4a4d56/community/duolexing.social-title.json">查看源码 ↗</a></footer></article></div>
-<aside><h2>离线安装</h2><p>下载上方的 catalog.json，在工作台「插件市场」底部展开「社区目录与开发者」，点击「导入文件」。工作台会验证签名并显示可安装的工具。</p></aside>
-<footer><span>目录有效至 2027-01-25（UTC）</span><a href="https://github.com/duolexing/workbench-market/commit/3706ba2e3c6cde545fca8b7bba79d3870b4a4d56">发布记录 ↗</a><a href="https://github.com/duolexing/workbench-market/issues">问题反馈 ↗</a></footer></main>
+<p>检查推文标题的重复词和连续空格，标注超过 64 字符的行。</p><footer><span>内容 · 仅读取输入文字</span><a href="https://github.com/duolexing/workbench-market/blob/909eb1f127be65dca5d63c0fed077b8f5f2034b9/community/duolexing.social-title.json">查看源码 ↗</a></footer></article></div>
+<aside><h2>开发自己的插件</h2><p>在工作台 2.1 的「开发者中心」选择模板，或将开发 Skill 交给助手生成插件 JSON。在工作区点「导入插件」试跑并安装，自用无需投稿。</p><a href="https://github.com/duolexing/workbench-market/tree/main/templates">查看三个示例模板 ↗</a></aside>
+<aside><h2>离线安装</h2><p>工作台 2.1 选择 catalog-v2.json，2.0 用户选择 catalog.json。在「插件市场」底部展开「社区目录与开发者」，导入对应的签名目录。工作台会验证签名并显示可安装的工具。</p></aside>
+<footer><span>目录有效至 2027-01-25（UTC）</span><a href="https://github.com/duolexing/workbench-market/commit/909eb1f127be65dca5d63c0fed077b8f5f2034b9">发布记录 ↗</a><a href="https://github.com/duolexing/workbench-market/issues">问题反馈 ↗</a></footer></main>
 <script>const search=document.querySelector('#filter'),title=document.querySelector('#title');function filter(){let n=0;for(const item of document.querySelectorAll('article')){item.hidden=!item.dataset.index.toLowerCase().includes(search.value.toLowerCase().trim());if(!item.hidden)n++}title.textContent=n?'社区工具 · '+n:'没有匹配的工具'}search.oninput=filter;filter()</script></html>
