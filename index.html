@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>插件市场 · 大星网络工作台</title>
+<style>
+:root{color-scheme:light dark;--paper:#f6f4ed;--card:#fffefa;--line:#dfded6;--ink:#18251f;--muted:#54645b;--accent:#005440;--hint:#e2f1e9}
+@media(prefers-color-scheme:dark){:root{--paper:#161d1b;--ink:#f8faf5;--card:#202b28;--line:#36453f;--accent:#85e5bc;--muted:#b6c5bd;--hint:#183d32}}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.65 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:0 5vw 48px}nav,header,footer,.row{display:flex;align-items:center;gap:14px}nav,footer,.row{justify-content:space-between;flex-wrap:wrap}
+nav{padding:26px 0;border-bottom:1px solid var(--line)}nav strong{font-size:17px}a{color:var(--accent);font-weight:600;text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:clamp(40px,6vw,62px);line-height:1.2;margin:14px 0}h2{font-size:20px;margin:0}p,small,footer{color:var(--muted)}section{padding:54px 0 40px}section p{max-width:39em}section a{display:inline-block;background:var(--accent);color:var(--paper);padding:10px 20px;border-radius:10px;margin-top:8px}
+input,article,aside{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}input{padding:10px 14px;border-radius:10px;max-width:100%;font-size:16px}
+#list{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));margin:18px 0 32px}
+.logo{display:grid;place-items:center;background:var(--hint);color:var(--accent);width:48px;height:48px;font-size:22px;border-radius:13px}
+article{display:flex;flex-direction:column}article[hidden]{display:none}article p{flex:1;margin:20px 0}footer{font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+aside{background:var(--hint);border:none;margin:24px 0}aside p{margin:6px 0}small{font-size:14px}
+</style>
+<main><nav><strong>✦　大星网络工作台</strong><a href="https://github.com/duolexing/workbench-market#第一个工具">提交插件 ↗</a></nav>
+<section><small>大星网络工作台 2.0　 /　 macOS + Windows</small><h1>插件市场</h1>
+<p>打开工作台的「插件市场」，选择「社区」，找到工具后点击安装。启用的工具会显示在「我的工作区」。</p>
+<a href="./catalog.json" download="catalog.json">下载签名目录 ↓</a></section>
+<div class="row"><h2 id="title">社区工具</h2><input type="search" id="filter" aria-label="搜索工具" placeholder="搜索工具、分类或作者"></div>
+<div id="list"><article data-index="短标题检查 商品 duolexing.short-title 大星网络">
+<header><b class="logo">文</b><div><h2>短标题检查</h2><small>大星网络 · v1.0.0</small></div></header>
+<p>检查每行是否超出 20 字符，并标记重复词。</p><footer><span>商品 · 仅读取输入文字</span><a href="https://github.com/duolexing/workbench-market/blob/3706ba2e3c6cde545fca8b7bba79d3870b4a4d56/community/duolexing.short-title.json">查看源码 ↗</a></footer></article>
+<article data-index="公众号标题检查 内容 duolexing.social-title 大星网络">
+<header><b class="logo">文</b><div><h2>公众号标题检查</h2><small>大星网络 · v1.0.0</small></div></header>
+<p>检查推文标题的重复词和连续空格，标注超过 64 字符的行。</p><footer><span>内容 · 仅读取输入文字</span><a href="https://github.com/duolexing/workbench-market/blob/3706ba2e3c6cde545fca8b7bba79d3870b4a4d56/community/duolexing.social-title.json">查看源码 ↗</a></footer></article></div>
+<aside><h2>离线安装</h2><p>下载上方的 catalog.json，在工作台「插件市场」底部展开「社区目录与开发者」，点击「导入文件」。工作台会验证签名并显示可安装的工具。</p></aside>
+<footer><span>目录有效至 2027-01-25（UTC）</span><a href="https://github.com/duolexing/workbench-market/commit/3706ba2e3c6cde545fca8b7bba79d3870b4a4d56">发布记录 ↗</a><a href="https://github.com/duolexing/workbench-market/issues">问题反馈 ↗</a></footer></main>
+<script>const search=document.querySelector('#filter'),title=document.querySelector('#title');function filter(){let n=0;for(const item of document.querySelectorAll('article')){item.hidden=!item.dataset.index.toLowerCase().includes(search.value.toLowerCase().trim());if(!item.hidden)n++}title.textContent=n?'社区工具 · '+n:'没有匹配的工具'}search.oninput=filter;filter()</script></html>

@@ -1,0 +1,1 @@
+{"id":"duolexing.social-title","name":"公众号标题检查","version":"1.0.0","author":"大星网络","category":"内容","description":"检查推文标题的重复词和连续空格，标注超过 64 字符的行。","api":1,"action":"text.check","permission":"text.input","limit":64}
