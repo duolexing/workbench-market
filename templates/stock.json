@@ -1,0 +1,68 @@
+{
+  "id": "mytools.stock",
+  "name": "库存预警",
+  "version": "1.0.0",
+  "author": "我的工作台",
+  "category": "商品",
+  "description": "库存低于安全线时，按所选策略给出补货数量。",
+  "api": 2,
+  "action": "form.calculate",
+  "permission": "form.input",
+  "limit": 0,
+  "form": {
+    "fields": [
+      {
+        "key": "stock",
+        "label": "可用库存",
+        "type": "number",
+        "value": "8"
+      },
+      {
+        "key": "min",
+        "label": "安全库存",
+        "type": "number",
+        "value": "12"
+      },
+      {
+        "key": "policy",
+        "label": "补货策略",
+        "type": "select",
+        "value": "补至安全线",
+        "choices": [
+          "补至安全线",
+          "补至双倍安全线"
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "key": "low",
+        "op": "lt",
+        "left": "stock",
+        "right": "min",
+        "label": "低于安全线（1 表示是）"
+      },
+      {
+        "key": "target",
+        "op": "mul",
+        "left": "policy",
+        "right": "min"
+      },
+      {
+        "key": "gap",
+        "op": "sub",
+        "left": "target",
+        "right": "stock"
+      },
+      {
+        "key": "order",
+        "op": "if",
+        "left": "gap",
+        "right": "0",
+        "label": "建议补货",
+        "unit": " 件",
+        "when": "low"
+      }
+    ]
+  }
+}
