@@ -1,0 +1,12 @@
+{
+  "id": "duolexing.short-title",
+  "name": "短标题检查",
+  "version": "1.0.0",
+  "author": "大星网络",
+  "category": "商品",
+  "description": "检查每行是否超出 20 字符，并标记重复词。",
+  "api": 1,
+  "action": "text.check",
+  "permission": "text.input",
+  "limit": 20
+}
